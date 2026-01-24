@@ -19,8 +19,6 @@ const Contact = () => {
                                 <div className="flexStart">
                                     <div className="flexCenter icon">
                                         <MdCall size={25} />
-
-                                        1.42
                                     </div>
                                 </div>
                             </div>
