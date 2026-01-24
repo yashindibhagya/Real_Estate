@@ -1,0 +1,35 @@
+.f-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.f-left {
+    gap: 1rem;
+}
+
+.f-logo {
+    position: relative;
+    display: inline-block;
+}
+
+.f-logo .primaryText {
+    font-size: 2rem;
+}
+
+.orange-dot {
+    position: absolute;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: orange;
+    border-radius: 50%;
+    top: 0.2rem;
+    right: -0.7rem;
+}
+
+.f-menu {
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    font-weight: 500;
+
+}
