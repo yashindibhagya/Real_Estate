@@ -49,3 +49,55 @@
 .accordionButton .primaryText {
     font-size: 1.1rem;
 }
+
+@media (max-width: 768px) {
+    .v-container {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .v-container .image-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .v-right {
+        margin-top: 1rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .v-container {
+        flex-direction: column;
+    }
+
+    .v-container .image-container {
+        width: 100%;
+        height: 20rem;
+    }
+
+    .v-right {
+        margin-top: 2rem;
+    }
+
+    .v-right .primaryText {
+        font-size: 1.5rem;
+    }
+
+    .v-right .orangeText {
+        font-size: 1.2rem;
+    }
+
+    .accordionButton {
+        padding: 0.8rem;
+        flex-wrap: wrap;
+    }
+
+    .accordionButton .primaryText {
+        font-size: 0.9rem;
+    }
+
+    .icon {
+        padding: 8px;
+    }
+}

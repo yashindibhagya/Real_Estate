@@ -6,3 +6,15 @@
 .c-container>img {
     width: 9rem;
 }
+
+@media (max-width: 640px) {
+    .c-container {
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    .c-container>img {
+        width: 6rem;
+    }
+}

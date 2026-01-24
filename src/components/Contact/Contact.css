@@ -60,3 +60,57 @@
     color: white;
     scale: 0.8;
 }
+
+@media (max-width: 768px) {
+    .c-container {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .contactModes .row {
+        flex-wrap: wrap;
+    }
+
+    .mode {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .c-container {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .c-left .primaryText {
+        font-size: 1.5rem;
+    }
+
+    .c-left .orangeText {
+        font-size: 1.2rem;
+    }
+
+    .contactModes {
+        width: 100%;
+    }
+
+    .contactModes .row {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .mode {
+        width: 100%;
+        padding: 0.8rem;
+    }
+
+    .c-right {
+        width: 100%;
+    }
+
+    .c-right .image-container {
+        width: 100%;
+        height: 20rem;
+    }
+}
