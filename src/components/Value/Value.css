@@ -1,7 +1,7 @@
 .real-estate-value {
     position: relative;
     min-height: 100vh;
-    background: linear-gradient(to bottom right, #fafafa 0%, #f5f5f5 50%, #eeeeee 100%);
+    background: linear-gradient(to bottom right, #FFFFFF 0%, #F2F4F7 50%, #F2F4F7 100%);
     padding: 6rem 1rem;
     overflow: hidden;
 }
@@ -11,8 +11,8 @@
     position: absolute;
     inset: 0;
     background-image:
-        radial-gradient(circle at 20% 30%, rgba(139, 92, 68, 0.03) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(101, 67, 33, 0.04) 0%, transparent 50%);
+        radial-gradient(circle at 20% 30%, rgba(10, 37, 64, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(8, 29, 51, 0.04) 0%, transparent 50%);
     pointer-events: none;
 }
 
@@ -38,7 +38,7 @@
 .image-glow {
     position: absolute;
     inset: -2rem;
-    background: linear-gradient(135deg, rgba(139, 92, 68, 0.15), rgba(101, 67, 33, 0.1));
+    background: linear-gradient(135deg, rgba(10, 37, 64, 0.15), rgba(8, 29, 51, 0.1));
     border-radius: 2rem;
     filter: blur(40px);
     opacity: 0;
@@ -55,7 +55,7 @@
     overflow: hidden;
     box-shadow:
         0 20px 60px rgba(0, 0, 0, 0.12),
-        0 10px 30px rgba(139, 92, 68, 0.08);
+        0 10px 30px rgba(10, 37, 64, 0.08);
     transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -63,7 +63,7 @@
     transform: translateY(-8px);
     box-shadow:
         0 30px 80px rgba(0, 0, 0, 0.15),
-        0 15px 40px rgba(139, 92, 68, 0.12);
+        0 15px 40px rgba(10, 37, 64, 0.12);
 }
 
 .image-overlay {
@@ -100,19 +100,19 @@
     gap: 1rem;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
     z-index: 2;
-    border: 1px solid rgba(139, 92, 68, 0.1);
+    border: 1px solid rgba(10, 37, 64, 0.1);
 }
 
 .badge-icon {
     width: 56px;
     height: 56px;
-    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    background: linear-gradient(135deg, #0A2540 0%, #081d33 100%);
     border-radius: 0.75rem;
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
-    box-shadow: 0 4px 12px rgba(139, 92, 68, 0.3);
+    box-shadow: 0 4px 12px rgba(10, 37, 64, 0.3);
 }
 
 .badge-content {
@@ -123,7 +123,7 @@
 .badge-number {
     font-size: 1.75rem;
     font-weight: 800;
-    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    background: linear-gradient(135deg, #0A2540 0%, #081d33 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -153,10 +153,10 @@
     display: inline-block;
     width: fit-content;
     padding: 0.625rem 1.25rem;
-    background: linear-gradient(135deg, rgba(139, 92, 68, 0.08) 0%, rgba(101, 67, 33, 0.08) 100%);
-    border: 1.5px solid rgba(139, 92, 68, 0.2);
+    background: linear-gradient(135deg, rgba(10, 37, 64, 0.08) 0%, rgba(8, 29, 51, 0.08) 100%);
+    border: 1.5px solid rgba(10, 37, 64, 0.2);
     border-radius: 2rem;
-    color: #654321;
+    color: #0A2540;
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.05em;
@@ -173,7 +173,7 @@
 
 .heading-accent {
     display: block;
-    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    background: linear-gradient(135deg, #0A2540 0%, #081d33 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -204,15 +204,15 @@
 }
 
 .accordion-card:hover {
-    border-color: rgba(139, 92, 68, 0.3);
+    border-color: rgba(10, 37, 64, 0.3);
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
     transform: translateX(4px);
 }
 
 .accordion-card.expanded {
-    background: linear-gradient(135deg, rgba(139, 92, 68, 0.04) 0%, rgba(101, 67, 33, 0.02) 100%);
-    border-color: rgba(139, 92, 68, 0.4);
-    box-shadow: 0 12px 40px rgba(139, 92, 68, 0.12);
+    background: linear-gradient(135deg, rgba(10, 37, 64, 0.04) 0%, rgba(8, 29, 51, 0.02) 100%);
+    border-color: rgba(10, 37, 64, 0.4);
+    box-shadow: 0 12px 40px rgba(10, 37, 64, 0.12);
 }
 
 /* Highlight Border Effect */
@@ -222,7 +222,7 @@
     left: 0;
     width: 4px;
     height: 0;
-    background: linear-gradient(to bottom, #8B5C44, #654321);
+    background: linear-gradient(to bottom, #0A2540, #081d33);
     transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -251,9 +251,9 @@
 }
 
 .icon-container.active {
-    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    background: linear-gradient(135deg, #0A2540 0%, #081d33 100%);
     color: white;
-    box-shadow: 0 6px 20px rgba(139, 92, 68, 0.3);
+    box-shadow: 0 6px 20px rgba(10, 37, 64, 0.3);
     transform: scale(1.08);
 }
 
@@ -266,7 +266,7 @@
 }
 
 .accordion-card.expanded .accordion-title {
-    color: #654321;
+    color: #0A2540;
 }
 
 .arrow-container {
@@ -283,8 +283,8 @@
 }
 
 .arrow-container.rotated {
-    background: rgba(139, 92, 68, 0.1);
-    color: #654321;
+    background: rgba(10, 37, 64, 0.1);
+    color: #0A2540;
     transform: rotate(180deg);
 }
 
@@ -324,14 +324,14 @@
     align-items: center;
     gap: 0.5rem;
     padding: 1rem 2rem;
-    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    background: linear-gradient(135deg, #0A2540 0%, #081d33 100%);
     color: white;
     font-size: 1rem;
     font-weight: 600;
     border: none;
     border-radius: 0.75rem;
     cursor: pointer;
-    box-shadow: 0 8px 24px rgba(139, 92, 68, 0.3);
+    box-shadow: 0 8px 24px rgba(10, 37, 64, 0.3);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     overflow: hidden;
     position: relative;
@@ -341,7 +341,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, #654321 0%, #8B5C44 100%);
+    background: linear-gradient(135deg, #081d33 0%, #0A2540 100%);
     opacity: 0;
     transition: opacity 0.3s ease;
 }
@@ -352,7 +352,7 @@
 
 .primary-button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(139, 92, 68, 0.4);
+    box-shadow: 0 12px 32px rgba(10, 37, 64, 0.4);
 }
 
 .primary-button span,
@@ -364,18 +364,18 @@
 .secondary-button {
     padding: 1rem 2rem;
     background: white;
-    color: #654321;
+    color: #0A2540;
     font-size: 1rem;
     font-weight: 600;
-    border: 1.5px solid rgba(139, 92, 68, 0.3);
+    border: 1.5px solid rgba(10, 37, 64, 0.3);
     border-radius: 0.75rem;
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .secondary-button:hover {
-    background: rgba(139, 92, 68, 0.05);
-    border-color: rgba(139, 92, 68, 0.5);
+    background: rgba(10, 37, 64, 0.05);
+    border-color: rgba(10, 37, 64, 0.5);
     transform: translateY(-2px);
 }
 

@@ -4,7 +4,7 @@
 }
 
 .App>:nth-child(1) {
-  background: var(--black);
+  background: #0A2540;
   position: relative;
 }
 

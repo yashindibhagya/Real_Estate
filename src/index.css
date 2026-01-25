@@ -1,12 +1,15 @@
 :root {
-  --primary: #1f3e72;
-  --secondary: rgba(255, 255, 255, 0.78);
-  --black: #131110;
-  --blue-gradient: linear-gradient(97.05deg, #4066ff 3.76%, #2949c6 100%);
-  --orange-gradient: linear-gradient(270deg, #ffb978 0%, #ff922d 100%);
-  --blue: #4066ff;
-  --lightBlue: #eeeeff;
-  --shadow: 0px 23px 21px -8px rgba(136, 160, 255, 0.25);
+  --navy: #0A2540;
+  --white: #FFFFFF;
+  --lightGray: #F2F4F7;
+  --primary: #0A2540;
+  --secondary: rgba(10, 37, 64, 0.78);
+  --black: #0A2540;
+  --blue-gradient: linear-gradient(97.05deg, #0A2540 3.76%, #081d33 100%);
+  --orange-gradient: linear-gradient(270deg, #0A2540 0%, #081d33 100%);
+  --blue: #0A2540;
+  --lightBlue: #F2F4F7;
+  --shadow: 0px 23px 21px -8px rgba(10, 37, 64, 0.25);
 }
 
 * {
@@ -72,18 +75,18 @@ a {
 }
 
 .primaryText {
-  color: #1f3e72;
+  color: #0A2540;
   font-weight: bold;
   font-size: 2rem;
 }
 
 .secondaryText {
-  color: rgb(140 139 139);
+  color: rgba(10, 37, 64, 0.7);
   font-size: 0.9rem;
 }
 
 .orangeText {
-  color: orange;
+  color: #0A2540;
   font-size: 1.5rem;
   font-weight: 600;
 }
@@ -91,20 +94,20 @@ a {
 .button {
   font-weight: 600;
   padding: 0.75rem 1.75rem;
-  color: white;
-  background: #000000;
+  color: #FFFFFF;
+  background: #0A2540;
   border: none;
   border-radius: 8px;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 15px rgba(10, 37, 64, 0.3);
   cursor: pointer;
   font-size: 0.95rem;
 }
 
 .button:hover {
-  background: #1a1a1a;
+  background: #081d33;
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 25px rgba(10, 37, 64, 0.4);
 }
 
 /* media queries */

@@ -3,7 +3,7 @@
 .contact-section {
     position: relative;
     min-height: 100vh;
-    background: linear-gradient(to bottom, #ffffff 0%, #fafafa 100%);
+    background: linear-gradient(to bottom, #FFFFFF 0%, #F2F4F7 100%);
     padding: 6rem 1rem;
     overflow: hidden;
 }
@@ -12,8 +12,8 @@
     position: absolute;
     inset: 0;
     background-image:
-        radial-gradient(circle at 10% 20%, rgba(139, 92, 68, 0.04) 0%, transparent 50%),
-        radial-gradient(circle at 90% 80%, rgba(101, 67, 33, 0.03) 0%, transparent 50%);
+        radial-gradient(circle at 10% 20%, rgba(10, 37, 64, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(8, 29, 51, 0.03) 0%, transparent 50%);
     pointer-events: none;
 }
 
@@ -47,10 +47,10 @@
     display: inline-block;
     width: fit-content;
     padding: 0.625rem 1.25rem;
-    background: linear-gradient(135deg, rgba(139, 92, 68, 0.08) 0%, rgba(101, 67, 33, 0.08) 100%);
-    border: 1.5px solid rgba(139, 92, 68, 0.2);
+    background: linear-gradient(135deg, rgba(10, 37, 64, 0.08) 0%, rgba(8, 29, 51, 0.08) 100%);
+    border: 1.5px solid rgba(10, 37, 64, 0.2);
     border-radius: 2rem;
-    color: #654321;
+    color: #0A2540;
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.05em;
@@ -63,7 +63,7 @@
     line-height: 1.15;
     color: #1a1a1a;
     letter-spacing: -0.02em;
-    background: linear-gradient(135deg, #1a1a1a 0%, #8B5C44 100%);
+    background: linear-gradient(135deg, #0A2540 0%, #081d33 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -102,7 +102,7 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, #8B5C44 0%, #654321 100%);
+    background: linear-gradient(90deg, #0A2540 0%, #081d33 100%);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -113,13 +113,13 @@
 }
 
 .contact-card:hover {
-    border-color: rgba(139, 92, 68, 0.3);
-    box-shadow: 0 12px 40px rgba(139, 92, 68, 0.12);
+    border-color: rgba(10, 37, 64, 0.3);
+    box-shadow: 0 12px 40px rgba(10, 37, 64, 0.12);
     transform: translateY(-6px);
 }
 
 .contact-card.hovered {
-    background: linear-gradient(135deg, rgba(139, 92, 68, 0.03) 0%, rgba(255, 255, 255, 1) 100%);
+    background: linear-gradient(135deg, rgba(10, 37, 64, 0.03) 0%, rgba(255, 255, 255, 1) 100%);
 }
 
 .card-content {
@@ -140,20 +140,20 @@
     flex-shrink: 0;
     width: 56px;
     height: 56px;
-    background: linear-gradient(135deg, rgba(139, 92, 68, 0.1) 0%, rgba(101, 67, 33, 0.08) 100%);
+    background: linear-gradient(135deg, rgba(10, 37, 64, 0.1) 0%, rgba(8, 29, 51, 0.08) 100%);
     border-radius: 1rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #654321;
+    color: #0A2540;
     transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .contact-card:hover .contact-icon {
-    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    background: linear-gradient(135deg, #0A2540 0%, #081d33 100%);
     color: white;
     transform: scale(1.1);
-    box-shadow: 0 8px 24px rgba(139, 92, 68, 0.3);
+    box-shadow: 0 8px 24px rgba(10, 37, 64, 0.3);
 }
 
 .contact-info {
@@ -181,8 +181,8 @@
     gap: 0.5rem;
     width: 100%;
     padding: 0.875rem 1.5rem;
-    background: linear-gradient(135deg, rgba(139, 92, 68, 0.08) 0%, rgba(101, 67, 33, 0.06) 100%);
-    color: #654321;
+    background: linear-gradient(135deg, rgba(10, 37, 64, 0.08) 0%, rgba(8, 29, 51, 0.06) 100%);
+    color: #0A2540;
     font-size: 0.9375rem;
     font-weight: 600;
     border-radius: 0.75rem;
@@ -191,10 +191,10 @@
 }
 
 .contact-button:hover {
-    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    background: linear-gradient(135deg, #0A2540 0%, #081d33 100%);
     color: white;
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(139, 92, 68, 0.3);
+    box-shadow: 0 8px 20px rgba(10, 37, 64, 0.3);
 }
 
 .card-shine {
@@ -218,9 +218,9 @@
     display: flex;
     gap: 2rem;
     padding: 2rem;
-    background: linear-gradient(135deg, rgba(139, 92, 68, 0.04) 0%, rgba(101, 67, 33, 0.02) 100%);
+    background: linear-gradient(135deg, rgba(10, 37, 64, 0.04) 0%, rgba(8, 29, 51, 0.02) 100%);
     border-radius: 1.25rem;
-    border: 1.5px solid rgba(139, 92, 68, 0.1);
+    border: 1.5px solid rgba(10, 37, 64, 0.1);
 }
 
 .additional-item {
@@ -238,8 +238,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #654321;
-    box-shadow: 0 4px 12px rgba(139, 92, 68, 0.1);
+    color: #0A2540;
+    box-shadow: 0 4px 12px rgba(10, 37, 64, 0.1);
 }
 
 .additional-title {
@@ -268,7 +268,7 @@
     right: -2rem;
     width: 400px;
     height: 400px;
-    background: linear-gradient(135deg, rgba(139, 92, 68, 0.08) 0%, rgba(101, 67, 33, 0.04) 100%);
+    background: linear-gradient(135deg, rgba(10, 37, 64, 0.08) 0%, rgba(8, 29, 51, 0.04) 100%);
     border-radius: 50%;
     filter: blur(60px);
     pointer-events: none;
@@ -286,7 +286,7 @@
     overflow: hidden;
     box-shadow:
         0 20px 60px rgba(0, 0, 0, 0.12),
-        0 10px 30px rgba(139, 92, 68, 0.08);
+        0 10px 30px rgba(10, 37, 64, 0.08);
 }
 
 .contact-image {
@@ -349,13 +349,13 @@
     flex-shrink: 0;
     width: 52px;
     height: 52px;
-    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    background: linear-gradient(135deg, #0A2540 0%, #081d33 100%);
     border-radius: 1rem;
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
-    box-shadow: 0 6px 20px rgba(139, 92, 68, 0.3);
+    box-shadow: 0 6px 20px rgba(10, 37, 64, 0.3);
 }
 
 .stat-content {
@@ -366,7 +366,7 @@
 .stat-number {
     font-size: 1.5rem;
     font-weight: 800;
-    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    background: linear-gradient(135deg, #0A2540 0%, #081d33 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

@@ -17,15 +17,15 @@
     background: rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
-    border: 1px solid rgba(64, 224, 208, 0.1);
+    border: 1px solid rgba(10, 37, 64, 0.1);
 }
 
 .c-container>img:hover {
     opacity: 1;
     filter: grayscale(0%);
     transform: translateY(-5px) scale(1.05);
-    box-shadow: 0 10px 30px rgba(64, 224, 208, 0.2);
-    border-color: rgba(64, 224, 208, 0.3);
+    box-shadow: 0 10px 30px rgba(10, 37, 64, 0.2);
+    border-color: rgba(10, 37, 64, 0.3);
 }
 
 @media (max-width: 640px) {
