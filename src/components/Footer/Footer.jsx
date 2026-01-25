@@ -1,32 +1,56 @@
 import React from 'react'
 import './Footer.css'
+import { FaXTwitter } from 'react-icons/fa6'
+import { FaFacebook, FaLinkedin } from 'react-icons/fa'
 
 const Footer = () => {
     return (
         <section className="f-wrapper">
             <div className="paddings innerWidth f-container">
-
-                {/* left side */}
-                <div className="flexColStart f-left">
+                {/* Top Section - Logo */}
+                <div className="f-logo-section">
                     <div className="f-logo">
-                        <span className="primaryText">Homyz</span>
-                        <span className="orange-dot"></span>
+                        <div className="f-logo-icon">
+                            <div className="f-icon-rectangle"></div>
+                            <div className="f-icon-l-shape"></div>
+                            <div className="f-icon-circle"></div>
+                        </div>
+                        <span className="f-logo-text">NOBILITY</span>
                     </div>
-
-                    <span className="secondaryText">
-                        Our vision is to make all people <br /> the best place to live for them.
-                    </span>
                 </div>
 
-                {/* right side */}
-                <div className="flexColStart f-right">
-                    <span className="primaryText">Information</span>
-                    <span className="secondaryText">145 New York, NY 10004, USA</span>
-                    <div className="flexCenter f-menu">
-                        <span>Property</span>
-                        <span>Services</span>
-                        <span>Product</span>
-                        <span>About Us</span>
+                {/* Middle Section - Navigation Links */}
+                <div className="f-navigation">
+                    <div className="f-nav-left">
+                        <a href="#home">Home</a>
+                        <a href="#projects">Projects</a>
+                        <a href="#about">About</a>
+                        <a href="#blog">Blog</a>
+                    </div>
+                    <div className="f-nav-right">
+                        <a href="#contact">Get In Touch</a>
+                        <a href="#terms">Terms & Privacy</a>
+                    </div>
+                </div>
+
+                {/* Divider Line */}
+                <div className="f-divider"></div>
+
+                {/* Bottom Section - Copyright and Social Media */}
+                <div className="f-bottom">
+                    <div className="f-copyright">
+                        <span>© 2025, All right reserved by nobility</span>
+                    </div>
+                    <div className="f-social">
+                        <a href="#" aria-label="Twitter">
+                            <FaXTwitter className="f-social-icon" />
+                        </a>
+                        <a href="#" aria-label="Facebook">
+                            <FaFacebook className="f-social-icon" />
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <FaLinkedin className="f-social-icon" />
+                        </a>
                     </div>
                 </div>
             </div>

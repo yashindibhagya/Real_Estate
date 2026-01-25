@@ -1,49 +1,148 @@
+.g-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 30vh;
+    background-image: url('/Apartment.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 0;
+}
+
+/* Overlay for better text readability */
+.g-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(248, 246, 244, 0.721) 0%, rgba(248, 246, 244, 0.85) 60%, rgba(248, 246, 244, 0.7) 100%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.g-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
 .inner-container {
-    gap: 1.5rem;
-    background: #4161df;
-    padding: 2rem;
-    border-radius: 10px;
-    border: 6px solid #5d77d6;
+    gap: 2.5rem;
+    background: transparent;
+    padding: 0;
     text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
 }
 
-.inner-container .primaryText {
+.g-title {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 900;
+    color: #222222;
+    letter-spacing: -0.02em;
+    margin: 0;
+    line-height: 1.1;
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.g-description {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: #666666;
+    line-height: 1.7;
+    margin: 0;
+    font-weight: 400;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.g-cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: #000000;
     color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 6px;
+    font-size: 1rem;
     font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    margin-top: 1rem;
 }
 
-.inner-container .secondaryText {
-    color: rgba(255, 255, 255, 0.587);
+.g-cta-button:hover {
+    background: #1a1a1a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 }
 
-.inner-container .button {
-    background: #5a73d7;
-    border: 2px solid white;
-    border-radius: 10px;
-    box-shadow: var(--shadow);
+.g-arrow-icon {
+    font-size: 1.2rem;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
 }
 
-.inner-container .button a {
-    text-decoration: none;
-    color: white;
+.g-cta-button:hover .g-arrow-icon {
+    transform: translate(3px, -3px);
+}
+
+@media (max-width: 768px) {
+    .g-wrapper {
+        min-height: 70vh;
+        padding: 3rem 0;
+    }
+
+    .inner-container {
+        gap: 2rem;
+        padding: 0 1rem;
+    }
+
+    .g-title {
+        font-size: clamp(2.5rem, 7vw, 4rem);
+    }
+
+    .g-description {
+        font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+    }
+
+    .g-cta-button {
+        padding: 0.875rem 1.75rem;
+        font-size: 0.95rem;
+    }
 }
 
 @media (max-width: 640px) {
+    .g-wrapper {
+        min-height: 60vh;
+        padding: 2rem 0;
+    }
+
     .inner-container {
-        padding: 1.5rem;
-        gap: 1rem;
+        gap: 1.5rem;
     }
 
-    .inner-container .primaryText {
-        font-size: 1.5rem;
+    .g-title {
+        font-size: clamp(2rem, 6vw, 3rem);
     }
 
-    .inner-container .secondaryText {
-        font-size: 0.85rem;
+    .g-description {
+        font-size: 0.95rem;
+        line-height: 1.6;
     }
 
-    .inner-container .button {
-        padding: 0.5rem 1rem;
+    .g-cta-button {
+        padding: 0.75rem 1.5rem;
         font-size: 0.9rem;
     }
 }

@@ -10,7 +10,9 @@ const Header = () => {
     const getMenuStyles = (menuOpened) => {
         if (document.documentElement.clientWidth <= 800) {
             return {
-                right: !menuOpened && "-100%"
+                right: !menuOpened && "-100%",
+                opacity: menuOpened ? 1 : 0,
+                transform: menuOpened ? 'translateY(0)' : 'translateY(-10px)'
             }
         }
     }
@@ -44,44 +46,42 @@ const Header = () => {
         <section className="h-wrapper">
             <div className="flexCenter paddings innerWidth h-container">
                 <div className="h-logo">
-                    <img src="/01.jpeg" alt="logo" />
+                    <img src="/01.jpeg" alt="Homyz Logo" />
                 </div>
 
-                <div 
+                <div
                     className="flexCenter h-menu"
                     ref={menuRef}
                     style={getMenuStyles(menuOpened)}
                 >
-                    <a href="">
+                    <a href="#residencies">
                         Residencies
                     </a>
-                    <a href="">
+                    <a href="#values">
                         Our Values
                     </a>
-                    <a href="">
+                    <a href="#contact">
                         Contact Us
                     </a>
-                    <a href="">
+                    <a href="#get-started">
                         Get Started
                     </a>
 
                     <button className='button'>
-                        <a href="">
+                        <a href="mailto:contact@homyz.com">
                             Contact
                         </a>
                     </button>
                 </div>
 
-
-                <div 
-                    className="menu-icon" 
+                <div
+                    className="menu-icon"
                     ref={menuIconRef}
                     onClick={() => setMenuOpened((prev) => !prev)}
                 >
                     <BiMenuAltRight size={30} />
                 </div>
             </div>
-
         </section>
     )
 }

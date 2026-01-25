@@ -16,30 +16,54 @@
 }
 
 .accordionItem {
-    background: white;
-    border: 0.8px solid rgba(128, 128, 128, 0.143);
-    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(64, 224, 208, 0.2);
+    border-radius: 12px;
     overflow: hidden;
-    margin-bottom: 20px;
+    margin-bottom: 1.5rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.accordionItem:hover {
+    border-color: rgba(64, 224, 208, 0.4);
+    box-shadow: 0 8px 30px rgba(64, 224, 208, 0.15);
+    transform: translateY(-2px);
 }
 
 .accordionItem[aria-expanded="true"] {
-    box-shadow: var(--shadow);
-    border-radius: 6px;
+    box-shadow: 0 20px 60px rgba(64, 224, 208, 0.2);
+    border-color: rgba(64, 224, 208, 0.5);
+    background: rgba(64, 224, 208, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
 }
 
 .accordionButton {
-    background: white;
-    padding: 1rem;
+    background: transparent;
+    padding: 1.5rem;
     width: 100%;
     justify-content: space-between;
     cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.accordionButton:hover {
+    background: rgba(64, 224, 208, 0.05);
 }
 
 .icon {
-    padding: 10px;
-    background: #eeeeff;
-    border-radius: 5px;
+    padding: 12px;
+    background: rgba(64, 224, 208, 0.15);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.icon:hover {
+    background: rgba(64, 224, 208, 0.25);
+    transform: scale(1.1);
 }
 
 .icon svg {

@@ -1,0 +1,320 @@
+.noble-hero-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-image: url('/abc.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+/* Subtle overlay if needed */
+.noble-hero-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(74, 144, 226, 0.05);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.noble-hero-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Background Title - Blurred and Semi-transparent */
+.noble-hero-title {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(4rem, 12vw, 11rem);
+    font-weight: 900;
+    background: linear-gradient(180deg,
+            rgb(255, 255, 255) 0%,
+            rgba(255, 255, 255, 0.559) 50%,
+            rgba(57, 110, 243, 0.216) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    z-index: 1;
+    margin: 0;
+    text-align: center;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Content Wrapper */
+.noble-content-wrapper {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+/* Building Container - Full Width */
+.noble-building-container {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.noble-building-img {
+    display: none;
+    /* Building is now in the background image */
+}
+
+/* Info Card - Turquoise Blue Glassmorphism on Right Side */
+.noble-info-card {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 420px;
+    background: rgba(64, 224, 208, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: slideInRight 1s ease-out 0.3s both;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateY(-50%) translateX(100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+    }
+}
+
+.noble-info-card:hover {
+    transform: translateY(-50%) translateY(-10px);
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    background: rgba(64, 224, 208, 0.85);
+}
+
+.noble-card-content {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.noble-description {
+    color: white;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin: 0;
+    font-weight: 400;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.02em;
+}
+
+.noble-cta-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: #000000;
+    color: white;
+    border: none;
+    padding: 1rem 1.75rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    width: 100%;
+}
+
+.noble-cta-button:hover {
+    background: #1a1a1a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.noble-arrow-icon {
+    font-size: 1.2rem;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+}
+
+.noble-cta-button:hover .noble-arrow-icon {
+    transform: translate(3px, -3px);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .noble-info-card {
+        right: 3%;
+        width: 380px;
+    }
+
+    .noble-hero-title {
+        font-size: clamp(3.5rem, 10vw, 9rem);
+    }
+}
+
+@media (max-width: 1024px) {
+    .noble-content-wrapper {
+        flex-direction: column;
+        padding: 1rem;
+        min-height: auto;
+    }
+
+    .noble-building-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .noble-building-img {
+        max-height: 60vh;
+    }
+
+    .noble-info-card {
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        max-width: 500px;
+        margin-top: 2rem;
+        animation: slideInUp 1s ease-out 0.3s both;
+        background: rgba(64, 224, 208, 0.8);
+    }
+
+    @keyframes slideInUp {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .noble-info-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .noble-hero-title {
+        font-size: clamp(3rem, 9vw, 7rem);
+        top: 5%;
+    }
+}
+
+@media (max-width: 768px) {
+    .noble-hero-wrapper {
+        min-height: auto;
+        padding: 0;
+    }
+
+    .noble-content-wrapper {
+        padding: 1rem;
+        gap: 2rem;
+    }
+
+    .noble-building-img {
+        max-height: 50vh;
+    }
+
+    .noble-hero-title {
+        font-size: clamp(2.5rem, 8vw, 5rem);
+        top: 3%;
+    }
+
+    .noble-card-content {
+        padding: 1.5rem;
+    }
+
+    .noble-description {
+        font-size: 0.95rem;
+    }
+
+    .noble-cta-button {
+        padding: 0.875rem 1.25rem;
+        font-size: 0.95rem;
+    }
+
+    .noble-card-image {
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .noble-hero-title {
+        font-size: clamp(2rem, 7vw, 3.5rem);
+        letter-spacing: 0.05em;
+        top: 2%;
+    }
+
+    .noble-building-img {
+        max-height: 40vh;
+    }
+
+    .noble-card-image {
+        height: 180px;
+    }
+
+    .noble-card-content {
+        padding: 1.25rem;
+        gap: 1.25rem;
+    }
+
+    .noble-description {
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    .noble-cta-button {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+}

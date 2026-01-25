@@ -14,20 +14,27 @@ const Hero = () => {
                     <div className="hero-title">
                         <div className="orange-circle" />
                         <h1>
-                            Discover <br /> most suitable <br /> property
+                            Discover <br />
+                            Most Suitable <br />
+                            Property
                         </h1>
                     </div>
 
                     <div className="flexColStart hero-desc">
-                        <span className='secondaryText'>Find a variet of properties that suit you very easily</span>
+                        <span className='secondaryText'>
+                            Find a variety of properties that suit you very easily
+                        </span>
                         <span className='secondaryText'>
                             Forget all difficulties in finding a residence for you
                         </span>
                     </div>
 
                     <div className="flexCenter search-bar">
-                        <HiLocationMarker color="var(--blue)" size={25} />
-                        <input type='text' />
+                        <HiLocationMarker color="#8b5cf6" size={25} />
+                        <input
+                            type='text'
+                            placeholder="Search for location..."
+                        />
                         <button className='button'>Search</button>
                     </div>
 
@@ -68,7 +75,7 @@ const Hero = () => {
                 {/* Right side */}
                 <div className="flexCenter hero-right">
                     <div className="image-container">
-                        <img src="/02.jpeg" alt="" />
+                        <img src="/02.jpeg" alt="luxury property" />
                     </div>
                 </div>
             </div>

@@ -25,19 +25,26 @@
 
 .mode {
     width: 16rem;
-    padding: 1rem;
-    border: 0.8px solid rgb(128, 128, 128, 0.143);
-    border-radius: 5px;
-    gap: 1rem;
-    transition: all 300ms ease-in;
+    padding: 1.5rem;
+    border: 1px solid rgba(64, 224, 208, 0.2);
+    border-radius: 12px;
+    gap: 1.5rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 .mode .button {
     width: 100%;
-    background: var(--lightBlue);
-    color: var(--blue);
+    background: rgba(64, 224, 208, 0.15);
+    color: #1e293b;
     font-size: 0.9rem;
     font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
 }
 
 .mode>:nth-child(1) {
@@ -51,14 +58,16 @@
 }
 
 .mode:hover {
-    scale: 1.1;
-    box-shadow: var(--shadow);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(64, 224, 208, 0.2);
+    border-color: rgba(64, 224, 208, 0.4);
 }
 
 .mode .button:hover {
-    background: var(--blue-gradient);
+    background: #000000;
     color: white;
-    scale: 0.8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 }
 
 @media (max-width: 768px) {
