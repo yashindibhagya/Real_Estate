@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { MdMenu, MdClose, MdCall, MdHome } from 'react-icons/md';
+import { MdMenu, MdClose, MdCall } from 'react-icons/md';
 import './Header.css';
 
 const RealEstateHeader = () => {
@@ -49,7 +49,9 @@ const RealEstateHeader = () => {
                 {/* Logo */}
                 <div className="header-logo">
                     <div className="logo-icon">
-                        <MdHome size={28} />
+                        <div className="icon-rectangle"></div>
+                        <div className="icon-l-shape"></div>
+                        <div className="icon-circle"></div>
                     </div>
                     <div className="logo-text">
                         <span className="logo-name">Elite</span>
@@ -105,13 +107,22 @@ const RealEstateHeader = () => {
                     <div className="mobile-nav-header">
                         <div className="mobile-logo">
                             <div className="logo-icon">
-                                <MdHome size={24} />
+                                <div className="icon-rectangle"></div>
+                                <div className="icon-l-shape"></div>
+                                <div className="icon-circle"></div>
                             </div>
                             <div className="logo-text">
                                 <span className="logo-name">Elite</span>
                                 <span className="logo-subtitle">Estates</span>
                             </div>
                         </div>
+                        <button
+                            className="mobile-close-button"
+                            onClick={closeMenu}
+                            aria-label="Close menu"
+                        >
+                            <MdClose size={24} />
+                        </button>
                     </div>
 
                     <div className="mobile-nav-links">

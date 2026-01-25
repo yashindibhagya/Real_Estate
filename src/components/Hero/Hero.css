@@ -52,7 +52,7 @@
     background-clip: text;
     letter-spacing: 0.1em;
     white-space: nowrap;
-    z-index: 1;
+    z-index: 0;
     margin: 0;
     text-align: center;
     user-select: none;
@@ -200,16 +200,36 @@
     }
 }
 
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 @media (max-width: 1024px) {
+    .noble-hero-wrapper {
+        background-attachment: scroll;
+    }
+
     .noble-content-wrapper {
         flex-direction: column;
         padding: 1rem;
-        min-height: auto;
+        padding-top: 5rem;
+        min-height: 100vh;
+        align-items: center;
+        justify-content: center;
     }
 
     .noble-building-container {
         flex-direction: column;
         align-items: center;
+        width: 100%;
     }
 
     .noble-building-img {
@@ -221,44 +241,39 @@
         right: auto;
         top: auto;
         transform: none;
-        width: 100%;
+        width: 90%;
         max-width: 500px;
-        margin-top: 2rem;
+        margin: 0;
         animation: slideInUp 1s ease-out 0.3s both;
-        background: rgba(10, 37, 64, 0.8);
-    }
-
-    @keyframes slideInUp {
-        from {
-            opacity: 0;
-            transform: translateY(50px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        background: rgba(10, 37, 64, 0.9);
     }
 
     .noble-info-card:hover {
-        transform: translateY(-10px);
+        transform: translateY(-5px);
     }
 
     .noble-hero-title {
         font-size: clamp(3rem, 9vw, 7rem);
-        top: 5%;
+        top: 15%;
+        /* opacity: 0.3; */
+        z-index: 0;
     }
 }
 
 @media (max-width: 768px) {
     .noble-hero-wrapper {
-        min-height: auto;
+        min-height: 100vh;
         padding: 0;
+        background-attachment: scroll;
     }
 
     .noble-content-wrapper {
         padding: 1rem;
+        padding-top: 6rem;
         gap: 2rem;
+        min-height: 100vh;
+        align-items: flex-start;
+        justify-content: center;
     }
 
     .noble-building-img {
@@ -267,20 +282,42 @@
 
     .noble-hero-title {
         font-size: clamp(2.5rem, 8vw, 5rem);
-        top: 3%;
+        top: 18%;
+        /* opacity: 0.2; */
+        z-index: 0;
+    }
+
+    .noble-info-card {
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
+        width: 90%;
+        max-width: 90%;
+        margin: 0 auto;
+        animation: slideInUp 1s ease-out 0.3s both;
+        background: rgba(10, 37, 64, 0.9);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+    }
+
+    .noble-info-card:hover {
+        transform: none;
     }
 
     .noble-card-content {
-        padding: 1.5rem;
+        padding: 2rem;
+        gap: 1.5rem;
     }
 
     .noble-description {
-        font-size: 0.95rem;
+        font-size: 1rem;
+        line-height: 1.7;
     }
 
     .noble-cta-button {
-        padding: 0.875rem 1.25rem;
-        font-size: 0.95rem;
+        padding: 1rem 1.5rem;
+        font-size: 1rem;
     }
 
     .noble-card-image {
@@ -289,14 +326,31 @@
 }
 
 @media (max-width: 480px) {
+    .noble-hero-wrapper {
+        background-attachment: scroll;
+    }
+
+    .noble-content-wrapper {
+        padding: 1rem;
+        padding-top: 5rem;
+    }
+
     .noble-hero-title {
-        font-size: clamp(2rem, 7vw, 3.5rem);
+        font-size: clamp(1.8rem, 7vw, 3rem);
         letter-spacing: 0.05em;
-        top: 2%;
+        top: 20%;
+        /* opacity: 0.15; */
+        z-index: 0;
     }
 
     .noble-building-img {
         max-height: 40vh;
+    }
+
+    .noble-info-card {
+        width: 85%;
+        max-width: 85%;
+        background: rgba(10, 37, 64, 0.95);
     }
 
     .noble-card-image {
@@ -304,17 +358,17 @@
     }
 
     .noble-card-content {
-        padding: 1.25rem;
-        gap: 1.25rem;
+        padding: 1.75rem;
+        gap: 1.5rem;
     }
 
     .noble-description {
-        font-size: 0.9rem;
-        line-height: 1.6;
+        font-size: 0.95rem;
+        line-height: 1.7;
     }
 
     .noble-cta-button {
-        padding: 0.75rem 1rem;
-        font-size: 0.9rem;
+        padding: 0.875rem 1.25rem;
+        font-size: 0.95rem;
     }
 }

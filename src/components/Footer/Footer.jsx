@@ -15,7 +15,7 @@ const Footer = () => {
                             <div className="f-icon-l-shape"></div>
                             <div className="f-icon-circle"></div>
                         </div>
-                        <span className="f-logo-text">NOBILITY</span>
+                        <span className="f-logo-text">ELITE ESTATES</span>
                     </div>
                 </div>
 
