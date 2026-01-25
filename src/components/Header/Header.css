@@ -1,6 +1,8 @@
 .h-wrapper {
     color: white;
     z-index: 99;
+    position: relative;
+    isolation: isolate;
 }
 
 .h-container {
@@ -8,6 +10,32 @@
     padding-top: 1rem;
     padding-bottom: 1rem;
     color: var(--secondary);
+}
+
+.h-logo {
+    position: relative;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+}
+
+.h-logo img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: auto;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    filter: none !important;
+    will-change: auto;
+    position: relative;
+    z-index: 101;
 }
 
 .h-menu {

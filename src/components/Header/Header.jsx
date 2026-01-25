@@ -43,7 +43,9 @@ const Header = () => {
     return (
         <section className="h-wrapper">
             <div className="flexCenter paddings innerWidth h-container">
-                <img src="/01.jpeg" alt="logo" width={50} />
+                <div className="h-logo">
+                    <img src="/01.jpeg" alt="logo" />
+                </div>
 
                 <div 
                     className="flexCenter h-menu"
