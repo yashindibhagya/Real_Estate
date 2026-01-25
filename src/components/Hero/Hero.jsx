@@ -1,81 +1,31 @@
 import React from 'react'
 import './Hero.css'
-import { HiLocationMarker } from "react-icons/hi"
-import CountUp from "react-countup"
+import { HiArrowUpRight } from 'react-icons/hi2'
 
-const Hero = () => {
+const NobleLivingHero = () => {
     return (
-        <section className="hero-wrapper">
-            <div className="paddings innerWidth flexCenter hero-container">
+        <section className="noble-hero-wrapper">
+            <div className="noble-hero-container">
+                {/* Background Title - Blurred/Semi-transparent */}
+                <h1 className="noble-hero-title">NOBLE LIVING</h1>
 
-                {/* Left side */}
-                <div className="flexColStart hero-left">
+                {/* Main Content */}
+                <div className="noble-content-wrapper">
+                    {/* Content Container */}
+                    <div className="noble-building-container">
+                        {/* Info Card Overlay - Turquoise Blue Glassmorphism */}
+                        <div className="noble-info-card">
+                            <div className="noble-card-content">
+                                <p className="noble-description">
+                                    Discover a beautifully curated, stunning and modern properties designed for ultimate comfort and style.
+                                </p>
 
-                    <div className="hero-title">
-                        <div className="orange-circle" />
-                        <h1>
-                            Discover <br />
-                            Most Suitable <br />
-                            Property
-                        </h1>
-                    </div>
-
-                    <div className="flexColStart hero-desc">
-                        <span className='secondaryText'>
-                            Find a variety of properties that suit you very easily
-                        </span>
-                        <span className='secondaryText'>
-                            Forget all difficulties in finding a residence for you
-                        </span>
-                    </div>
-
-                    <div className="flexCenter search-bar">
-                        <HiLocationMarker color="#8b5cf6" size={25} />
-                        <input
-                            type='text'
-                            placeholder="Search for location..."
-                        />
-                        <button className='button'>Search</button>
-                    </div>
-
-                    <div className="flexCenter stats">
-                        <div className="flexColCenter stat">
-                            <span>
-                                <CountUp start={8800} end={9000} duration={4} />
-                                <span>+</span>
-                            </span>
-                            <span className='secondaryText'>
-                                Premium Products
-                            </span>
+                                <button className="noble-cta-button">
+                                    <span>View All Projects</span>
+                                    <HiArrowUpRight className="noble-arrow-icon" />
+                                </button>
+                            </div>
                         </div>
-
-                        <div className="flexColCenter stat">
-                            <span>
-                                <CountUp start={1950} end={2000} duration={4} />
-                                <span>+</span>
-                            </span>
-                            <span className='secondaryText'>
-                                Happy Customers
-                            </span>
-                        </div>
-
-                        <div className="flexColCenter stat">
-                            <span>
-                                <CountUp end={28} />
-                                <span>+</span>
-                            </span>
-                            <span className='secondaryText'>
-                                Award Winning
-                            </span>
-                        </div>
-                    </div>
-
-                </div>
-
-                {/* Right side */}
-                <div className="flexCenter hero-right">
-                    <div className="image-container">
-                        <img src="/02.jpeg" alt="luxury property" />
                     </div>
                 </div>
             </div>
@@ -83,4 +33,4 @@ const Hero = () => {
     )
 }
 
-export default Hero
+export default NobleLivingHero

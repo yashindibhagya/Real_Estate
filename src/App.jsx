@@ -7,7 +7,6 @@ import Value from "./components/Value/Value";
 import Contact from "./components/Contact/Contact";
 import GetStarted from "./components/GetStarted/GetStarted";
 import Footer from "./components/Footer/Footer";
-import Header2 from "./components/header2/header2";
 
 function App() {
   return (
@@ -15,11 +14,11 @@ function App() {
       <div>
         <div className="white-gradient" />
         <Header />
-        <Header2 />
+
         <Hero />
       </div>
 
-      <Companies />
+      {/* <Companies /> */}
       <Residencies />
 
       <Value />

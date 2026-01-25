@@ -1,156 +1,524 @@
-.r-container {
-    overflow: hidden;
+/* Real Estate Residencies Section Styles */
+
+.residencies-section {
     position: relative;
+    min-height: 100vh;
+    background: linear-gradient(to bottom, #fafafa 0%, #ffffff 100%);
+    padding: 6rem 0;
+    overflow: hidden;
 }
 
-.r-head {
-    margin-bottom: 2rem;
-}
-
-.r-card {
-    gap: 1rem;
-    padding: 1.5rem;
-    border-radius: 16px;
-    max-width: max-content;
-    margin: auto;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(64, 224, 208, 0.2);
-    box-shadow: 0 4px 20px rgba(64, 224, 208, 0.1);
-}
-
-.r-card>img {
-    width: 100%;
-    max-width: 15rem;
-    border-radius: 16px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-    transition: transform 0.4s ease;
-}
-
-.r-card>:nth-child(2) {
-    font-size: 1.2rem;
-    font-weight: 600;
-}
-
-.r-card>:nth-child(3) {
-    font-size: 1.5rem;
-}
-
-.r-card>:nth-child(4) {
-    font-size: 0.7rem;
-    width: 15rem;
-}
-
-.r-card:hover {
-    transform: translateY(-10px) scale(1.02);
-    cursor: pointer;
-    background: rgba(255, 255, 255, 0.98);
-    border-color: rgba(64, 224, 208, 0.4);
-    box-shadow: 0 20px 60px rgba(64, 224, 208, 0.2);
-}
-
-.r-card:hover img {
-    transform: scale(1.05);
-    box-shadow: 0 12px 35px rgba(64, 224, 208, 0.25);
-}
-
-.swiper-horizontal {
-    overflow: visible;
-}
-
-.r-button {
+.residencies-background {
     position: absolute;
-    gap: 1rem;
-    top: -4rem;
-    right: 0;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 30% 20%, rgba(139, 92, 68, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(101, 67, 33, 0.04) 0%, transparent 50%);
+    pointer-events: none;
 }
 
-.r-button button {
-    font-size: 1.2rem;
-    padding: 0.75rem 1.5rem;
-    color: #1e293b;
-    border: 1px solid rgba(64, 224, 208, 0.3);
-    border-radius: 12px;
-    background-color: rgba(255, 255, 255, 0.95);
+.residencies-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* ========== Header Section ========== */
+.residencies-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    gap: 2rem;
+}
+
+.header-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.residencies-tag {
+    display: inline-block;
+    padding: 0.625rem 1.25rem;
+    background: linear-gradient(135deg, rgba(139, 92, 68, 0.08) 0%, rgba(101, 67, 33, 0.08) 100%);
+    border: 1.5px solid rgba(139, 92, 68, 0.2);
+    border-radius: 2rem;
+    color: #654321;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.residencies-heading {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #1a1a1a;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.heading-highlight {
+    display: block;
+    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.residencies-description {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: #666;
+    margin: 1rem 0 0 0;
+}
+
+/* ========== Slider Controls ========== */
+.slider-controls {
+    display: flex;
+    gap: 1rem;
+}
+
+.slider-button {
+    width: 56px;
+    height: 56px;
+    background: white;
+    border: 1.5px solid rgba(139, 92, 68, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #654321;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.slider-button:hover {
+    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    border-color: transparent;
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 8px 24px rgba(139, 92, 68, 0.3);
+}
+
+.slider-button:active {
+    transform: scale(0.95);
+}
+
+/* ========== Slider Wrapper ========== */
+.slider-wrapper {
+    position: relative;
+    overflow: visible;
+    padding: 2rem 0;
+}
+
+.slider-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== Property Card ========== */
+.property-card {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0.7;
+    transform: scale(0.92);
+}
+
+.property-card.center {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 10;
+}
+
+.card-inner {
+    background: white;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    border: 1.5px solid #f0f0f0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    height: 100%;
+}
+
+.property-card:hover .card-inner {
+    border-color: rgba(139, 92, 68, 0.3);
+    box-shadow: 0 16px 50px rgba(139, 92, 68, 0.15);
+    transform: translateY(-8px);
+}
+
+/* ========== Property Image ========== */
+.property-image-container {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+.property-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.property-card:hover .property-image {
+    transform: scale(1.1);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 0.5) 0%,
+            transparent 60%);
+}
+
+/* Featured Badge */
+.featured-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(64, 224, 208, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #654321;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 2;
 }
 
-.r-button button:hover {
-    background: #000000;
+.featured-badge svg {
+    color: #FFD700;
+}
+
+/* Price Tag */
+.price-tag {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 0.75rem 1.25rem;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 2;
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+}
+
+.price-currency {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #654321;
+}
+
+.price-amount {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ========== Card Content ========== */
+.card-content {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.property-location {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #666;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.property-location svg {
+    color: #8B5C44;
+}
+
+.property-name {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
+    line-height: 1.3;
+}
+
+.property-description {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: #666;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Property Features */
+.property-features {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-top: 1.5px solid #f0f0f0;
+    border-bottom: 1.5px solid #f0f0f0;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #666;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.feature-item svg {
+    color: #8B5C44;
+}
+
+.feature-divider {
+    width: 1px;
+    height: 20px;
+    background: #e0e0e0;
+}
+
+/* View Details Button */
+.view-details-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, rgba(139, 92, 68, 0.08) 0%, rgba(101, 67, 33, 0.06) 100%);
+    color: #654321;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    border: 1.5px solid rgba(139, 92, 68, 0.2);
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.view-details-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.view-details-button:hover::before {
+    opacity: 1;
+}
+
+.view-details-button:hover {
     color: white;
     border-color: transparent;
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 20px rgba(139, 92, 68, 0.3);
 }
 
-.r-button>:nth-child(1) {
-    background: rgba(64, 224, 208, 0.15);
-    border-color: rgba(64, 224, 208, 0.4);
+.view-details-button span,
+.view-details-button svg {
+    position: relative;
+    z-index: 1;
 }
 
-.r-button>:nth-child(2) {
-    box-shadow: 0 6px 20px rgba(64, 224, 208, 0.2);
+/* ========== Slider Indicators ========== */
+.slider-indicators {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 3rem;
+}
+
+.indicator {
+    width: 10px;
+    height: 10px;
+    background: #e0e0e0;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 0;
+}
+
+.indicator:hover {
+    background: rgba(139, 92, 68, 0.4);
+    transform: scale(1.2);
+}
+
+.indicator.active {
+    width: 32px;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+}
+
+/* ========== Responsive Design ========== */
+@media (max-width: 1200px) {
+    .slider-track {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .property-card:nth-child(3) {
+        display: none;
+    }
+
+    .property-card:nth-child(2) {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 1024px) {
+    .residencies-heading {
+        font-size: 2.75rem;
+    }
+
+    .residencies-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .slider-controls {
+        align-self: flex-end;
+    }
 }
 
 @media (max-width: 768px) {
-    .r-button {
-        top: -3.5rem;
+    .residencies-section {
+        padding: 4rem 0;
     }
 
-    .r-button button {
-        font-size: 1.1rem;
+    .residencies-container {
+        padding: 0 1rem;
+    }
+
+    .residencies-heading {
+        font-size: 2.25rem;
+    }
+
+    .slider-track {
+        grid-template-columns: 1fr;
+    }
+
+    .property-card {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .property-card:nth-child(2),
+    .property-card:nth-child(3) {
+        display: none;
+    }
+
+    .property-image-container {
+        height: 240px;
+    }
+
+    .slider-button {
+        width: 48px;
+        height: 48px;
     }
 }
 
 @media (max-width: 640px) {
-    .r-head {
-        margin-bottom: 1rem;
+    .residencies-section {
+        padding: 3rem 0;
     }
 
-    .r-head .primaryText {
-        font-size: 1.5rem;
+    .residencies-heading {
+        font-size: 1.875rem;
     }
 
-    .r-head .orangeText {
-        font-size: 1.2rem;
-    }
-
-    .r-card {
-        max-width: 100%;
-        padding: 0.8rem;
-    }
-
-    .r-card>img {
-        max-width: 100%;
-        width: 100%;
-    }
-
-    .r-card>:nth-child(2) {
+    .residencies-description {
         font-size: 1rem;
     }
 
-    .r-card>:nth-child(3) {
-        font-size: 1.2rem;
+    .property-image-container {
+        height: 200px;
     }
 
-    .r-card>:nth-child(4) {
-        font-size: 0.65rem;
-        width: 100%;
+    .card-content {
+        padding: 1.25rem;
     }
 
-    .r-button {
-        top: -3rem;
-        right: 0;
+    .property-name {
+        font-size: 1.125rem;
     }
 
-    .r-button button {
-        font-size: 1rem;
-        padding: 0.15rem 0.6rem;
+    .property-description {
+        font-size: 0.875rem;
+    }
+
+    .property-features {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .feature-divider {
+        display: none;
+    }
+
+    .slider-controls {
+        gap: 0.75rem;
+    }
+
+    .slider-button {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (max-width: 480px) {
+    .residencies-heading {
+        font-size: 1.625rem;
+    }
+
+    .price-amount {
+        font-size: 1.25rem;
+    }
+
+    .price-currency {
+        font-size: 0.875rem;
+    }
+
+    .featured-badge {
+        font-size: 0.75rem;
+        padding: 0.375rem 0.75rem;
+    }
+
+    .view-details-button {
+        font-size: 0.875rem;
+        padding: 0.875rem;
     }
 }

@@ -1,25 +1,24 @@
-import React, { useState, useEffect, useRef } from 'react'
-import './Header.css'
-import { BiMenuAltRight } from 'react-icons/bi'
+import React, { useState, useEffect, useRef } from 'react';
+import { MdMenu, MdClose, MdCall, MdHome } from 'react-icons/md';
+import './Header.css';
 
-const Header = () => {
+const RealEstateHeader = () => {
     const [menuOpened, setMenuOpened] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
     const menuRef = useRef(null);
     const menuIconRef = useRef(null);
 
-    const getMenuStyles = (menuOpened) => {
-        if (document.documentElement.clientWidth <= 800) {
-            return {
-                right: !menuOpened && "-100%",
-                opacity: menuOpened ? 1 : 0,
-                transform: menuOpened ? 'translateY(0)' : 'translateY(-10px)'
-            }
-        }
-    }
+    useEffect(() => {
+        const handleScroll = () => {
+            setScrolled(window.scrollY > 50);
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     useEffect(() => {
         const handleClickOutside = (event) => {
-            // Close menu if click is outside both menu and menu icon
             if (
                 menuOpened &&
                 menuRef.current &&
@@ -31,59 +30,147 @@ const Header = () => {
             }
         };
 
-        // Add event listener when menu is opened
         if (menuOpened) {
             document.addEventListener('mousedown', handleClickOutside);
         }
 
-        // Cleanup event listener
         return () => {
             document.removeEventListener('mousedown', handleClickOutside);
         };
     }, [menuOpened]);
 
+    const closeMenu = () => {
+        setMenuOpened(false);
+    };
+
     return (
-        <section className="h-wrapper">
-            <div className="flexCenter paddings innerWidth h-container">
-                <div className="h-logo">
-                    <img src="/01.jpeg" alt="Homyz Logo" />
+        <header className={`header ${scrolled ? 'scrolled' : ''}`}>
+            <nav className="header-container">
+                {/* Logo */}
+                <div className="header-logo">
+                    <div className="logo-icon">
+                        <MdHome size={28} />
+                    </div>
+                    <div className="logo-text">
+                        <span className="logo-name">Elite</span>
+                        <span className="logo-subtitle">Estates</span>
+                    </div>
                 </div>
 
-                <div
-                    className="flexCenter h-menu"
-                    ref={menuRef}
-                    style={getMenuStyles(menuOpened)}
-                >
-                    <a href="#residencies">
-                        Residencies
+                {/* Desktop Navigation */}
+                <div className="nav-menu desktop-menu">
+                    <a href="#home" className="nav-link">
+                        Home
                     </a>
-                    <a href="#values">
+                    <a href="#residencies" className="nav-link">
+                        Properties
+                    </a>
+                    <a href="#values" className="nav-link">
                         Our Values
                     </a>
-                    <a href="#contact">
-                        Contact Us
+                    <a href="#contact" className="nav-link">
+                        Contact
                     </a>
-                    <a href="#get-started">
-                        Get Started
+                    <a href="#about" className="nav-link">
+                        About Us
                     </a>
+                </div>
 
-                    <button className='button'>
-                        <a href="mailto:contact@homyz.com">
-                            Contact
-                        </a>
+                {/* CTA Buttons */}
+                <div className="header-actions desktop-menu">
+                    <a href="tel:+94112345678" className="action-phone">
+                        <MdCall size={18} />
+                        <span>+94 11 234 5678</span>
+                    </a>
+                    <button className="action-button">
+                        Schedule Tour
                     </button>
                 </div>
 
-                <div
-                    className="menu-icon"
+                {/* Mobile Menu Icon */}
+                <button
+                    className="mobile-menu-icon"
                     ref={menuIconRef}
-                    onClick={() => setMenuOpened((prev) => !prev)}
+                    onClick={() => setMenuOpened(!menuOpened)}
+                    aria-label="Toggle menu"
                 >
-                    <BiMenuAltRight size={30} />
-                </div>
-            </div>
-        </section>
-    )
-}
+                    {menuOpened ? <MdClose size={28} /> : <MdMenu size={28} />}
+                </button>
 
-export default Header
+                {/* Mobile Navigation */}
+                <div
+                    className={`mobile-nav ${menuOpened ? 'open' : ''}`}
+                    ref={menuRef}
+                >
+                    <div className="mobile-nav-header">
+                        <div className="mobile-logo">
+                            <div className="logo-icon">
+                                <MdHome size={24} />
+                            </div>
+                            <div className="logo-text">
+                                <span className="logo-name">Elite</span>
+                                <span className="logo-subtitle">Estates</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="mobile-nav-links">
+                        <a href="#home" className="mobile-nav-link" onClick={closeMenu}>
+                            <span>Home</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        </a>
+                        <a href="#residencies" className="mobile-nav-link" onClick={closeMenu}>
+                            <span>Properties</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        </a>
+                        <a href="#values" className="mobile-nav-link" onClick={closeMenu}>
+                            <span>Our Values</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        </a>
+                        <a href="#contact" className="mobile-nav-link" onClick={closeMenu}>
+                            <span>Contact</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        </a>
+                        <a href="#about" className="mobile-nav-link" onClick={closeMenu}>
+                            <span>About Us</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div className="mobile-nav-footer">
+                        <a href="tel:+94112345678" className="mobile-phone">
+                            <MdCall size={20} />
+                            <div>
+                                <p className="phone-label">Call Us</p>
+                                <p className="phone-number">+94 11 234 5678</p>
+                            </div>
+                        </a>
+                        <button className="mobile-cta-button" onClick={closeMenu}>
+                            Schedule a Tour
+                        </button>
+                    </div>
+                </div>
+
+                {/* Mobile Menu Overlay */}
+                {menuOpened && (
+                    <div
+                        className="mobile-overlay"
+                        onClick={() => setMenuOpened(false)}
+                    ></div>
+                )}
+            </nav>
+        </header>
+    );
+};
+
+export default RealEstateHeader;

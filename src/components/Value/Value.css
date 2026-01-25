@@ -1,127 +1,496 @@
-.v-container .image-container {
-    border: 8px solid rgb(232 232 232 / 93%);
-}
-
-.v-container>div {
-    flex: 1
-}
-
-.v-right {
-    gap: 0.5rem;
-}
-
-.accordion {
-    margin-top: 2rem;
-    border: none;
-}
-
-.accordionItem {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(64, 224, 208, 0.2);
-    border-radius: 12px;
+.real-estate-value {
+    position: relative;
+    min-height: 100vh;
+    background: linear-gradient(to bottom right, #fafafa 0%, #f5f5f5 50%, #eeeeee 100%);
+    padding: 6rem 1rem;
     overflow: hidden;
-    margin-bottom: 1.5rem;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
-.accordionItem:hover {
-    border-color: rgba(64, 224, 208, 0.4);
-    box-shadow: 0 8px 30px rgba(64, 224, 208, 0.15);
+/* Subtle Background Pattern */
+.background-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(139, 92, 68, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(101, 67, 33, 0.04) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.value-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+.value-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+/* ========== Image Section ========== */
+.image-section {
+    position: relative;
+}
+
+.image-glow {
+    position: absolute;
+    inset: -2rem;
+    background: linear-gradient(135deg, rgba(139, 92, 68, 0.15), rgba(101, 67, 33, 0.1));
+    border-radius: 2rem;
+    filter: blur(40px);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.image-section:hover .image-glow {
+    opacity: 1;
+}
+
+.image-wrapper {
+    position: relative;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.12),
+        0 10px 30px rgba(139, 92, 68, 0.08);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.image-wrapper:hover {
+    transform: translateY(-8px);
+    box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.15),
+        0 15px 40px rgba(139, 92, 68, 0.12);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.4) 0%, transparent 50%);
+    z-index: 1;
+}
+
+.property-image {
+    width: 100%;
+    height: 650px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.image-wrapper:hover .property-image {
+    transform: scale(1.05);
+}
+
+/* Property Badge */
+.property-badge {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    z-index: 2;
+    border: 1px solid rgba(139, 92, 68, 0.1);
+}
+
+.badge-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 4px 12px rgba(139, 92, 68, 0.3);
+}
+
+.badge-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.badge-number {
+    font-size: 1.75rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+}
+
+.badge-text {
+    font-size: 0.875rem;
+    color: #666;
+    margin-top: 0.25rem;
+}
+
+/* ========== Content Section ========== */
+.content-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.content-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.section-tag {
+    display: inline-block;
+    width: fit-content;
+    padding: 0.625rem 1.25rem;
+    background: linear-gradient(135deg, rgba(139, 92, 68, 0.08) 0%, rgba(101, 67, 33, 0.08) 100%);
+    border: 1.5px solid rgba(139, 92, 68, 0.2);
+    border-radius: 2rem;
+    color: #654321;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.main-heading {
+    font-size: 3.25rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: #1a1a1a;
+    letter-spacing: -0.02em;
+}
+
+.heading-accent {
+    display: block;
+    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.main-description {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: #666;
+    max-width: 540px;
+}
+
+/* ========== Accordion ========== */
+.value-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.accordion-card {
+    position: relative;
+    background: white;
+    border: 1.5px solid #e5e5e5;
+    border-radius: 1rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-card:hover {
+    border-color: rgba(139, 92, 68, 0.3);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    transform: translateX(4px);
+}
+
+.accordion-card.expanded {
+    background: linear-gradient(135deg, rgba(139, 92, 68, 0.04) 0%, rgba(101, 67, 33, 0.02) 100%);
+    border-color: rgba(139, 92, 68, 0.4);
+    box-shadow: 0 12px 40px rgba(139, 92, 68, 0.12);
+}
+
+/* Highlight Border Effect */
+.card-highlight {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 0;
+    background: linear-gradient(to bottom, #8B5C44, #654321);
+    transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.accordion-card.expanded .card-highlight {
+    height: 100%;
+}
+
+.accordion-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+}
+
+.icon-container {
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    background: #f5f5f5;
+    border-radius: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.icon-container.active {
+    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    color: white;
+    box-shadow: 0 6px 20px rgba(139, 92, 68, 0.3);
+    transform: scale(1.08);
+}
+
+.accordion-title {
+    flex: 1;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #2a2a2a;
+    transition: color 0.3s ease;
+}
+
+.accordion-card.expanded .accordion-title {
+    color: #654321;
+}
+
+.arrow-container {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: #f5f5f5;
+    border-radius: 0.625rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.arrow-container.rotated {
+    background: rgba(139, 92, 68, 0.1);
+    color: #654321;
+    transform: rotate(180deg);
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.3s ease,
+        padding 0.4s ease;
+    opacity: 0;
+    padding: 0 1.5rem;
+}
+
+.accordion-content.show {
+    max-height: 200px;
+    opacity: 1;
+    padding: 0 1.5rem 1.5rem 1.5rem;
+}
+
+.accordion-text {
+    color: #666;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    padding-left: 4.25rem;
+    margin: 0;
+}
+
+/* ========== CTA Section ========== */
+.cta-section {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.primary-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #8B5C44 0%, #654321 100%);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 0.75rem;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(139, 92, 68, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    position: relative;
+}
+
+.primary-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #654321 0%, #8B5C44 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.primary-button:hover::before {
+    opacity: 1;
+}
+
+.primary-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(139, 92, 68, 0.4);
+}
+
+.primary-button span,
+.primary-button svg {
+    position: relative;
+    z-index: 1;
+}
+
+.secondary-button {
+    padding: 1rem 2rem;
+    background: white;
+    color: #654321;
+    font-size: 1rem;
+    font-weight: 600;
+    border: 1.5px solid rgba(139, 92, 68, 0.3);
+    border-radius: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.secondary-button:hover {
+    background: rgba(139, 92, 68, 0.05);
+    border-color: rgba(139, 92, 68, 0.5);
     transform: translateY(-2px);
 }
 
-.accordionItem[aria-expanded="true"] {
-    box-shadow: 0 20px 60px rgba(64, 224, 208, 0.2);
-    border-color: rgba(64, 224, 208, 0.5);
-    background: rgba(64, 224, 208, 0.1);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-}
+/* ========== Responsive Design ========== */
+@media (max-width: 1024px) {
+    .value-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+    }
 
-.accordionButton {
-    background: transparent;
-    padding: 1.5rem;
-    width: 100%;
-    justify-content: space-between;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
+    .image-section {
+        order: 2;
+    }
 
-.accordionButton:hover {
-    background: rgba(64, 224, 208, 0.05);
-}
+    .content-section {
+        order: 1;
+    }
 
-.icon {
-    padding: 12px;
-    background: rgba(64, 224, 208, 0.15);
-    border-radius: 10px;
-    transition: all 0.3s ease;
-}
-
-.icon:hover {
-    background: rgba(64, 224, 208, 0.25);
-    transform: scale(1.1);
-}
-
-.icon svg {
-    fill: var(--blue);
-}
-
-.accordionButton .primaryText {
-    font-size: 1.1rem;
+    .main-heading {
+        font-size: 2.75rem;
+    }
 }
 
 @media (max-width: 768px) {
-    .v-container {
-        flex-direction: column;
-        gap: 2rem;
+    .real-estate-value {
+        padding: 4rem 1rem;
     }
 
-    .v-container .image-container {
-        width: 100%;
-        max-width: 100%;
+    .value-grid {
+        gap: 3rem;
     }
 
-    .v-right {
-        margin-top: 1rem;
-    }
-}
-
-@media (max-width: 640px) {
-    .v-container {
-        flex-direction: column;
+    .main-heading {
+        font-size: 2.25rem;
     }
 
-    .v-container .image-container {
-        width: 100%;
-        height: 20rem;
+    .main-description {
+        font-size: 1rem;
     }
 
-    .v-right {
-        margin-top: 2rem;
+    .property-image {
+        height: 450px;
     }
 
-    .v-right .primaryText {
+    .property-badge {
+        bottom: 1.5rem;
+        right: 1.5rem;
+        padding: 1rem 1.25rem;
+    }
+
+    .badge-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .badge-number {
         font-size: 1.5rem;
     }
 
-    .v-right .orangeText {
-        font-size: 1.2rem;
+    .accordion-header {
+        padding: 1.25rem;
     }
 
-    .accordionButton {
-        padding: 0.8rem;
-        flex-wrap: wrap;
+    .icon-container {
+        width: 48px;
+        height: 48px;
     }
 
-    .accordionButton .primaryText {
-        font-size: 0.9rem;
+    .accordion-title {
+        font-size: 1rem;
     }
 
-    .icon {
-        padding: 8px;
+    .accordion-text {
+        padding-left: 0;
+        font-size: 0.875rem;
+    }
+
+    .cta-section {
+        flex-direction: column;
+    }
+
+    .primary-button,
+    .secondary-button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .real-estate-value {
+        padding: 3rem 0.75rem;
+    }
+
+    .main-heading {
+        font-size: 1.875rem;
+    }
+
+    .property-image {
+        height: 350px;
+    }
+
+    .property-badge {
+        padding: 0.875rem 1rem;
+    }
+
+    .badge-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .badge-number {
+        font-size: 1.25rem;
+    }
+
+    .badge-text {
+        font-size: 0.75rem;
     }
 }
