@@ -42,7 +42,7 @@ const RealEstateValue = () => {
                         <div className="image-wrapper">
                             <div className="image-overlay"></div>
                             <img
-                                src="/02.jpeg"
+                                src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80"
                                 alt="Luxury Real Estate Property"
                                 className="property-image"
                             />
