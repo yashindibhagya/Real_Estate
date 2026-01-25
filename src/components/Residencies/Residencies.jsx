@@ -24,7 +24,7 @@ const Residencies = () => {
                         data.map((card, i) => (
                             <SwiperSlide key={i}>
                                 <div className="flexColStart r-card">
-                                    <img src={card.image} alt="home" />
+                                    <img src={`/${card.image}`} alt="home" />
 
                                     <span className="secondaryText r-price">
                                         <span style={{ color: "orange" }}>$</span>

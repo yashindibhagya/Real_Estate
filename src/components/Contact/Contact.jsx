@@ -7,7 +7,7 @@ import { HiChatBubbleBottomCenterText } from 'react-icons/hi2'
 const Contact = () => {
     return (
         <section className="c-wrapper">
-            <div className="padddings innerWidth flexCenter c-container">
+            <div className="paddings innerWidth flexCenter c-container">
                 {/* left side */}
                 <div className="flexColStart c-left">
                     <span className='orangeText'>Our Contact</span>
@@ -82,7 +82,7 @@ const Contact = () => {
                 {/* right side */}
                 <div className="c-right">
                     <div className="image-container">
-                        <img src="./02.jpeg" alt="" />
+                        <img src="/02.jpeg" alt="" />
                     </div>
                 </div>
             </div>

@@ -68,7 +68,7 @@ const Hero = () => {
                 {/* Right side */}
                 <div className="flexCenter hero-right">
                     <div className="image-container">
-                        <img src="./02.jpeg" alt="" />
+                        <img src="/02.jpeg" alt="" />
                     </div>
                 </div>
             </div>
