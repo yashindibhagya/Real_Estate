@@ -3,8 +3,7 @@ import {
     Accordion, AccordionItem,
     AccordionItemHeading,
     AccordionItemButton,
-    AccordionItemPanel,
-    AccordionItemState
+    AccordionItemPanel
 } from 'react-accessible-accordion'
 import 'react-accessible-accordion/dist/fancy-example.css'
 import './Value.css'
@@ -41,29 +40,26 @@ const Value = () => {
                         {
                             data.map((item, i) => {
                                 return (
-                                    <AccordionItemState key={i}>
-                                        {({ expanded }) => (
-                                            <AccordionItem 
-                                                className={`accordionItem ${expanded ? 'expanded' : ''}`} 
-                                                uuid={i}
-                                            >
-                                                <AccordionItemHeading>
-                                                    <AccordionItemButton className='flexCenter accordionButton'>
-                                                        <div className="flexCenter icon">
-                                                            {item.icon}
-                                                        </div>
-                                                        <span className="primaryText">{item.heading}</span>
-                                                        <div className="flexCenter icon">
-                                                            <MdOutlineArrowDropDown size={20} />
-                                                        </div>
-                                                    </AccordionItemButton>
-                                                </AccordionItemHeading>
-                                                <AccordionItemPanel>
-                                                    <p className="secondaryText">{item.detail}</p>
-                                                </AccordionItemPanel>
-                                            </AccordionItem>
-                                        )}
-                                    </AccordionItemState>
+                                    <AccordionItem 
+                                        key={i}
+                                        className='accordionItem' 
+                                        uuid={i}
+                                    >
+                                        <AccordionItemHeading>
+                                            <AccordionItemButton className='flexCenter accordionButton'>
+                                                <div className="flexCenter icon">
+                                                    {item.icon}
+                                                </div>
+                                                <span className="primaryText">{item.heading}</span>
+                                                <div className="flexCenter icon">
+                                                    <MdOutlineArrowDropDown size={20} />
+                                                </div>
+                                            </AccordionItemButton>
+                                        </AccordionItemHeading>
+                                        <AccordionItemPanel>
+                                            <p className="secondaryText">{item.detail}</p>
+                                        </AccordionItemPanel>
+                                    </AccordionItem>
                                 )
                             })
                         }
