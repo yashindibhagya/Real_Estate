@@ -1,5 +1,5 @@
 .f-wrapper {
-    background: #1a1a1a;
+    background: #0A2540;
     color: white;
     width: 100%;
 }
@@ -51,8 +51,8 @@
     height: 20px;
     background: white;
     border-radius: 4px 4px 0 0;
-    border-left: 3px solid #1a1a1a;
-    border-bottom: 3px solid #1a1a1a;
+    border-left: 3px solid transparent;
+    border-bottom: 3px solid transparent;
 }
 
 .f-icon-circle {
